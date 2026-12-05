@@ -1,3 +1,4 @@
+const path = require('path');
 const express = require('express');
 const helmet = require('helmet');
 const cors = require('cors');
@@ -19,6 +20,12 @@ app.use('/api/customers', require('./routes/customers'));
 app.use('/api/bills', require('./routes/bills'));
 app.use('/api/expenses', require('./routes/expenses'));
 app.use('/api/dashboard', require('./routes/dashboard'));
+
+const clientDist = path.resolve(__dirname, '../Client/dist');
+app.use(express.static(clientDist));
+app.get(/^(?!\/api(?:\/|$)).*/, (_req, res) => {
+  res.sendFile(path.join(clientDist, 'index.html'));
+});
 
 app.use(notFound);
 app.use(errorHandler);
