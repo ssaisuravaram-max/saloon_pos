@@ -1,9 +1,26 @@
+const fs = require('fs');
+const path = require('path');
+const { execFileSync } = require('child_process');
 const mongoose = require('mongoose');
 const env = require('./config/env');
 const connectDB = require('../config/db');
 const app = require('./app');
 
+function ensureClientBuild() {
+  const projectRoot = path.resolve(__dirname, '..');
+  const indexFile = path.join(projectRoot, 'Client', 'dist', 'index.html');
+
+  if (!fs.existsSync(indexFile)) {
+    console.log('Client build not found; building production client...');
+    execFileSync('npm', ['run', 'build', '--workspace=saloon-pos-client'], {
+      cwd: projectRoot,
+      stdio: 'inherit',
+    });
+  }
+}
+
 async function start() {
+  ensureClientBuild();
   await connectDB();
   const server = app.listen(env.port, () => {
     console.log(`API listening on http://localhost:${env.port}`);
