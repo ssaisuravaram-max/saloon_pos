@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Lato", ui-sans-serif, system-ui, sans-serif;
+  --color-peach: #edc7b7;
+  --color-cream: #eee2dc;
+  --color-mauve: #bab2b5;
+  --color-navy: #123c69;
+  --color-navy-dark: #0c2b4d;
+  --color-berry: #ac3b61;
+  --color-berry-dark: #8c2f4f;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-1 rounded-lg px-3 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-navy text-white hover:bg-navy-dark;
+  }
+  .btn-secondary {
+    @apply border border-mauve bg-white text-navy hover:bg-cream;
+  }
+  .btn-danger {
+    @apply bg-berry text-white hover:bg-berry-dark;
+  }
+  .input {
+    @apply w-full rounded-lg border border-mauve bg-white px-3 py-2 text-sm focus:border-navy focus:outline-none focus:ring-2 focus:ring-peach;
+  }
+  .label {
+    @apply mb-1 block text-sm font-medium text-navy;
+  }
+  .card {
+    @apply rounded-xl border border-mauve/50 bg-white shadow-sm;
+  }
+  .th {
+    @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-navy/60;
+  }
+  .td {
+    @apply px-4 py-3 text-sm;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #invoice,
+  #invoice * {
+    visibility: visible;
+  }
+  #invoice {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+}
