@@ -1,15 +1,20 @@
+
 {
   "name": "saloon-pos-server",
   "version": "1.0.0",
+  "private": true,
   "description": "Saloon POS API",
   "main": "src/server.js",
+  "type": "commonjs",
+  "workspaces": [
+    "Client"
+  ],
   "scripts": {
-    "start": "node src/server.js",
-    "dev": "nodemon src/server.js",
-    "seed": "node src/seed.js"
+    "start": "concurrently \"npm run start:server\" \"npm run start:client\"",
+    "start:server": "node src/server.js",
+    "start:client": "npm run dev --workspace=saloon-pos-client"
   },
   "license": "ISC",
-  "type": "commonjs",
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
@@ -22,6 +27,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "nodemon": "^3.1.14"
+    "nodemon": "^3.1.14",
+    "concurrently": "^9.2.1"
   }
 }
