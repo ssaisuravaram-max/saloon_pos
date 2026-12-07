@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const defaultApiUrl = import.meta.env.PROD ? 'https://salmabeautyparlor.com' : '';
+const defaultApiUrl = import.meta.env.PROD ? 'https://salmabeautyparlor.com/api' : '';
 const configuredApiUrl = (import.meta.env.VITE_API_URL || defaultApiUrl).replace(/\/+$/, '');
 const apiBaseUrl = configuredApiUrl.endsWith('/api') ? configuredApiUrl : `${configuredApiUrl}/api`;
 
