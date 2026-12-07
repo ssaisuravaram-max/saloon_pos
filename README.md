@@ -39,3 +39,5 @@ are regular client dependencies so production installs include them.
 
 Configure `MONGODB_URI` and `JWT_SECRET` in Hostinger's environment variables.
 Set `CLIENT_ORIGIN` to the deployed site origin if it differs from the default.
+The server trusts one reverse-proxy hop so Express can use the forwarded client
+IP for rate limiting.
