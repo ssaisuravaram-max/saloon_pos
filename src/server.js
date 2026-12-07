@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { execFileSync } = require('child_process');
+const { execSync } = require('child_process');
 const mongoose = require('mongoose');
 const env = require('./config/env');
 const connectDB = require('../config/db');
@@ -12,7 +12,7 @@ function ensureClientBuild() {
 
   if (!fs.existsSync(indexFile)) {
     console.log('Client build not found; building production client...');
-    execFileSync('npm', ['run', 'build', '--workspace=saloon-pos-client'], {
+    execSync('npm run build --workspace=saloon-pos-client', {
       cwd: projectRoot,
       stdio: 'inherit',
     });
