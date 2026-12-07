@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { execSync } = require('child_process');
+const { spawnSync } = require('child_process');
 const mongoose = require('mongoose');
 const env = require('./config/env');
 const connectDB = require('../config/db');
@@ -12,10 +12,20 @@ function ensureClientBuild() {
 
   if (!fs.existsSync(indexFile)) {
     console.log('Client build not found; building production client...');
-    execSync('npm run build --workspace=saloon-pos-client', {
+    const result = spawnSync('npm run build --workspace=saloon-pos-client', {
       cwd: projectRoot,
-      stdio: 'inherit',
+      shell: true,
+      encoding: 'utf8',
     });
+
+    if (result.stdout) process.stdout.write(result.stdout);
+    if (result.stderr) process.stderr.write(result.stderr);
+    if (result.error) {
+      throw new Error(`Could not run the client build: ${result.error.message}`);
+    }
+    if (result.status !== 0) {
+      throw new Error(`Client build failed with exit code ${result.status}.`);
+    }
   }
 }
 

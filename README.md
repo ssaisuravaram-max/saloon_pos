@@ -32,15 +32,10 @@ variables in the hosting provider instead of committing a `.env` file.
 
 ## Hostinger Node.js app
 
-Configure the app with the repository root as its application directory and
-use Node.js 22.12 or newer. Install dependencies with development dependencies
-included so Vite is available during the build:
+The repository root is the application directory, with `src/server.js` as the
+entry file. Use Node.js 22.x. The server builds the client on startup, so the
+Vite build tools are regular client dependencies and are installed even when
+Hostinger omits development dependencies.
 
-```sh
-npm install --include=dev
-```
-
-Set the build command to `npm run build` and the start command to
-`npm run start:server`. Configure `MONGODB_URI` and `JWT_SECRET` in Hostinger's
-environment variables. Set `CLIENT_ORIGIN` to the deployed site origin if it
-differs from the default.
+Configure `MONGODB_URI` and `JWT_SECRET` in Hostinger's environment variables.
+Set `CLIENT_ORIGIN` to the deployed site origin if it differs from the default.
