@@ -33,9 +33,9 @@ variables in the hosting provider instead of committing a `.env` file.
 ## Hostinger Node.js app
 
 The repository root is the application directory, with `src/server.js` as the
-entry file. Use Node.js 22.x. The server builds the client on startup, so the
-Vite build tools are regular client dependencies and are installed even when
-Hostinger omits development dependencies.
+entry file. Use Node.js 22.x. The root `postinstall` script builds the client
+during dependency installation, while npm is available. The Vite build tools
+are regular client dependencies so production installs include them.
 
 Configure `MONGODB_URI` and `JWT_SECRET` in Hostinger's environment variables.
 Set `CLIENT_ORIGIN` to the deployed site origin if it differs from the default.
